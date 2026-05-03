@@ -16,14 +16,13 @@ _Analyzing vendor efficiency and profitability to support strategic purchasing a
 - [Evaluation Metrics](#evaluation-metrics)
 - [Dashboard](#dashboard)
 - [Final Recommendations](#final-recommendations)
-- [Application](#application)
 
 ---
 
 ## Overview
 This project evaluates vendor performance and retail inventory dynamics to generate strategic insights for purchasing, pricing, and inventory optimization. A complete data pipeline was built using SQL for ETL, Python for analysis, hypothesis testing, and Power BI for visualization.
 
-This project implements **end-to-end machine learning system** designed to support finance teams by:
+This project also implements **end-to-end machine learning system** designed to support finance teams by:
 
 1. **Predicting expected freight cost** for vendor invoices.
 2. **Flagging high-risk invoices** that require manual review due to abnormal cost, fright or operational patterns.
@@ -46,7 +45,11 @@ Effective inventory and sales management are critical in the retail sector. This
 **why it matters:**
 - Freight is a non-trivial component of landed cost.
 - Poor freight estimation impacts margin analysis and budgeting.
-- Early prediction improves procurement planning and vendor negotiaton.    
+- Early prediction improves procurement planning and vendor negotiaton. 
+
+<p align="center">
+  <img src="images/FC.png" alt="Freight Cost Prediction" width="700"/>
+</p>
 
 
 2.**Invoice Risk Flagging(Classification)**  
@@ -55,6 +58,10 @@ Effective inventory and sales management are critical in the retail sector. This
 - Mannual invoice review does not scale.
 - Finance leakage often occurs in large or complex invoices.
 - Early risk detection improves audit efficiency and operational control.
+
+<p align="center">
+  <img src="images/IF1.png" alt="Invoice Flagging" width= 700" height = 380/>
+</p>
 ---
 
 ## Dataset
@@ -107,8 +114,16 @@ Effective inventory and sales management are critical in the retail sector. This
 1. **Brands for Promotion**  
    Identified 198 brands with low sales but high profit margins.
 
+<p align="center">
+  <img src="images/brandforprom.png" alt="Brand For Promotion" width= 500" height = 300/>
+</p>
+
 2. **Top Vendors**  
    The top 10 vendors account for 65.69% of total purchases, indicating over-reliance risk.
+
+<p align="center">
+  <img src="images/topvendors.png" alt="Top Vendors" width= 500" height = 300/>
+</p>
 
 3. **Bulk Purchasing Impact**  
    Large orders resulted in approximately 72% cost savings per unit.
@@ -120,23 +135,68 @@ Effective inventory and sales management are critical in the retail sector. This
    - High-performing vendors: Mean Margin = 31.17%
    - Low-performing vendors: Mean Margin = 41.55%
 
+<p align="center">
+  <img src="images/vendorprof.png" alt="Vendoe Performance" width= 500" height = 300/>
+</p>
+
 6. **Hypothesis Testing**  
    Statistical testing confirmed a significant difference in vendor profit margins, indicating distinct vendor strategies.
 
 ---
 
+## Model Used
+
+**Regression (Freight Prediction)**
+- Linear Regression (Baseline)
+- Decision Tree Regressor
+- Random Forest Regressor (Final Model)
+
+**Classification (Invoice Flagging)**
+- Logistic Regression (Baseline)
+- Decision Tree Classifier
+- Random Forest Classifier (Final model with GridSearchCV)
+
+Hyperparameter tuning is performed using GridSearchCV with F1-score to handle class imbalance.
+
+---
+
+## Evaluation Metrics
+
+**Freight Prediction**
+- MAE
+- RMSE
+- R2 Score
+
+**Invoice Flagging**
+- Accuracy
+- Precision, Recall, F1-Score
+- Classification Report
+- Feature Importance Analysis
+
+---
 ## Dashboard
 
 The Power BI dashboard includes:
 
 - Vendor-wise Sales and Profit Margins
-- Inventory Turnover Analysis
-- Bulk Purchase Savings
-- Performance Heatmaps
+- Top Preforming Vendors and Brands
+- Unsold Item Worth
+- Percentage contribution of Top Performing vendors
+- Total Sales vs Profit Margin
 
-![Vendor Performance Dashboard](images/dashboard.png)
-
+<p align="center">
+  <img src="images/VA1_Dashboard.png" alt="Vendor Performance Dashboard" width="700"/>
+</p>
 ---
+
+## End-to-End Application
+
+A Streamlit application demonstrates the compltete pipeline
+
+- Input invoice details
+- Predict expected freight
+- Flag invoices in real time
+- Provide human readable explanation
 
 ## Final Recommendations
 
